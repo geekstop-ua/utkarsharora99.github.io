@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Utkarsh Arora — Video Editor & Creative Lead</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0a;
+    --card: #141414;
+    --card-hover: #1a1a1a;
+    --accent: #e8c547;
+    --text: #f0f0f0;
+    --muted: #888;
+    --border: #222;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--accent); text-decoration: none; transition: opacity 0.2s; }
+  a:hover { opacity: 0.8; }
+
+  /* NAV */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(10,10,10,0.85); backdrop-filter: blur(20px);
+    border-bottom: 1px solid var(--border);
+    padding: 16px 40px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .nav-logo { font-size: 18px; font-weight: 700; letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--accent); }
+  .nav-links { display: flex; gap: 28px; }
+  .nav-links a { color: var(--muted); font-size: 14px; font-weight: 500; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--text); opacity: 1; }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh; display: flex; flex-direction: column;
+    justify-content: center; padding: 120px 60px 80px;
+    max-width: 1200px; margin: 0 auto;
+  }
+  .hero-tag {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 3px; color: var(--accent); margin-bottom: 20px;
+  }
+  .hero h1 {
+    font-size: clamp(40px, 6vw, 72px); font-weight: 800;
+    line-height: 1.1; letter-spacing: -2px; margin-bottom: 24px;
+  }
+  .hero h1 span { color: var(--accent); }
+  .hero-desc {
+    font-size: 18px; color: var(--muted); max-width: 600px;
+    line-height: 1.7; margin-bottom: 40px;
+  }
+  .hero-stats { display: flex; gap: 48px; }
+  .stat-num { font-size: 36px; font-weight: 800; color: var(--accent); }
+  .stat-label { font-size: 13px; color: var(--muted); text-transform: uppercase; letter-spacing: 1px; }
+
+  /* SECTION */
+  section { padding: 80px 60px; max-width: 1200px; margin: 0 auto; }
+  .section-title {
+    font-size: 13px; font-weight: 600; text-transform: uppercase;
+    letter-spacing: 3px; color: var(--accent); margin-bottom: 12px;
+  }
+  .section-heading {
+    font-size: 36px; font-weight: 700; letter-spacing: -1px; margin-bottom: 48px;
+  }
+
+  /* ABOUT */
+  .about-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: start; }
+  .about-text { font-size: 16px; color: var(--muted); line-height: 1.8; }
+  .about-text p { margin-bottom: 16px; }
+  .about-text strong { color: var(--text); }
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .skill-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 12px; padding: 20px;
+  }
+  .skill-card h4 { font-size: 14px; font-weight: 600; margin-bottom: 8px; color: var(--accent); }
+  .skill-card p { font-size: 13px; color: var(--muted); line-height: 1.5; }
+
+  /* WORK */
+  .work-categories { display: flex; gap: 16px; margin-bottom: 36px; flex-wrap: wrap; }
+  .cat-btn {
+    background: var(--card); border: 1px solid var(--border);
+    color: var(--muted); padding: 8px 20px; border-radius: 100px;
+    font-size: 13px; font-weight: 500; cursor: pointer; transition: all 0.2s;
+  }
+  .cat-btn:hover, .cat-btn.active { background: var(--accent); color: #000; border-color: var(--accent); }
+
+  .work-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 24px; }
+  .work-card {
+    background: var(--card); border: 1px solid var(--border);
+    border-radius: 16px; overflow: hidden; transition: transform 0.3s, border-color 0.3s;
+  }
+  .work-card:hover { transform: translateY(-4px); border-color: var(--accent); }
+  .work-thumb {
+    width: 100%; aspect-ratio: 16/9; object-fit: cover;
+    background: #1a1a1a; display: block;
+  }
+  .work-info { padding: 20px; }
+  .work-info h3 { font-size: 16px; font-weight: 600; margin-bottom: 6px; }
+  .work-info p { font-size: 13px; color: var(--muted); margin-bottom: 12px; }
+  .work-tags { display: flex; gap: 8px; flex-wrap: wrap; }
+  .work-tag {
+    font-size: 11px; color: var(--accent); background: rgba(232,197,71,0.1);
+    padding: 4px 10px; border-radius: 100px; font-weight: 500;
+  }
+
+  /* EXPERIENCE */
+  .exp-timeline { border-left: 2px solid var(--border); padding-left: 36px; }
+  .exp-item { margin-bottom: 40px; position: relative; }
+  .exp-item::before {
+    content: ''; position: absolute; left: -42px; top: 6px;
+    width: 12px; height: 12px; border-radius: 50%;
+    background: var(--accent); border: 3px solid var(--bg);
+  }
+  .exp-company { font-size: 20px; font-weight: 700; margin-bottom: 2px; }
+  .exp-role { font-size: 14px; color: var(--accent); font-weight: 500; }
+  .exp-date { font-size: 13px; color: var(--muted); margin-bottom: 10px; }
+  .exp-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+
+  /* CONTACT */
+  .contact-section { text-align: center; padding: 100px 60px; }
+  .contact-section h2 { font-size: 48px; font-weight: 800; letter-spacing: -2px; margin-bottom: 16px; }
+  .contact-section p { font-size: 16px; color: var(--muted); margin-bottom: 40px; }
+  .contact-links { display: flex; justify-content: center; gap: 24px; flex-wrap: wrap; }
+  .contact-btn {
+    background: var(--card); border: 1px solid var(--border);
+    padding: 14px 28px; border-radius: 100px; font-size: 14px;
+    font-weight: 500; color: var(--text); transition: all 0.2s; display: inline-block;
+  }
+  .contact-btn:hover { background: var(--accent); color: #000; border-color: var(--accent); }
+  .contact-btn.primary { background: var(--accent); color: #000; border-color: var(--accent); }
+  .contact-btn.primary:hover { opacity: 0.9; }
+
+  /* FOOTER */
+  footer {
+    text-align: center; padding: 40px; font-size: 13px;
+    color: var(--muted); border-top: 1px solid var(--border);
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 768px) {
+    nav { padding: 14px 20px; }
+    .nav-links { gap: 16px; }
+    .hero { padding: 100px 24px 60px; }
+    section { padding: 60px 24px; }
+    .about-grid { grid-template-columns: 1fr; gap: 36px; }
+    .work-grid { grid-template-columns: 1fr; }
+    .hero-stats { gap: 32px; flex-wrap: wrap; }
+    .contact-section { padding: 60px 24px; }
+    .contact-section h2 { font-size: 32px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">UTKARSH<span>.</span></div>
+  <div class="nav-links">
+    <a href="#work">Work</a>
+    <a href="#about">About</a>
+    <a href="#experience">Experience</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-tag">Video Editor · Creative Lead · Visual Storyteller</div>
+  <h1>I turn brands into<br><span>visual stories.</span></h1>
+  <p class="hero-desc">
+    3+ years crafting brand films, campaign content, and social media videos for companies like Uber India. Currently leading creative at a 1M+ YouTube brand. MBA in Marketing with a filmmaker's eye.
+  </p>
+  <div class="hero-stats">
+    <div>
+      <div class="stat-num">200+</div>
+      <div class="stat-label">Videos Produced</div>
+    </div>
+    <div>
+      <div class="stat-num">1M+</div>
+      <div class="stat-label">YouTube Subscribers</div>
+    </div>
+    <div>
+      <div class="stat-num">30+</div>
+      <div class="stat-label">International Assets</div>
+    </div>
+    <div>
+      <div class="stat-num">10+</div>
+      <div class="stat-label">Brands Served</div>
+    </div>
+  </div>
+</div>
+
+<!-- WORK -->
+<section id="work">
+  <div class="section-title">Selected Work</div>
+  <div class="section-heading">Projects that define my craft.</div>
+
+  <div class="work-categories">
+    <button class="cat-btn active" onclick="filterWork('all')">All</button>
+    <button class="cat-btn" onclick="filterWork('uber')">Uber India</button>
+    <button class="cat-btn" onclick="filterWork('brand')">Brand Content</button>
+    <button class="cat-btn" onclick="filterWork('freelance')">Freelance</button>
+  </div>
+
+  <div class="work-grid">
+
+    <!-- UBER -->
+    <a href="https://youtu.be/vzEBQ_uyB5A" target="_blank" class="work-card" data-cat="uber">
+      <img class="work-thumb" src="https://img.youtube.com/vi/vzEBQ_uyB5A/maxresdefault.jpg" alt="How Uber Pro Works">
+      <div class="work-info">
+        <h3>How Uber Pro Works</h3>
+        <p>Explainer video for Uber Pro loyalty program — clear, user-centered content design for driver onboarding.</p>
+        <div class="work-tags"><span class="work-tag">Uber India</span><span class="work-tag">Explainer</span><span class="work-tag">Motion Graphics</span></div>
+      </div>
+    </a>
+
+    <a href="https://youtu.be/2F8rUykjsoE" target="_blank" class="work-card" data-cat="uber">
+      <img class="work-thumb" src="https://img.youtube.com/vi/2F8rUykjsoE/maxresdefault.jpg" alt="Uber Pro Tiers">
+      <div class="work-info">
+        <h3>Which Tier Will You Start In — Uber Pro</h3>
+        <p>Uber Pro tier system explainer — visual storytelling to simplify complex loyalty program mechanics.</p>
+        <div class="work-tags"><span class="work-tag">Uber India</span><span class="work-tag">Explainer</span><span class="work-tag">Localization</span></div>
+      </div>
+    </a>
+
+    <a href="https://youtu.be/ZjsEvctDz-s" target="_blank" class="work-card" data-cat="uber">
+      <img class="work-thumb" src="https://img.youtube.com/vi/ZjsEvctDz-s/maxresdefault.jpg" alt="What is Uber Pro">
+      <div class="work-info">
+        <h3>What is Uber Pro</h3>
+        <p>Brand introduction video for Uber Pro — adapted across international markets with localized messaging.</p>
+        <div class="work-tags"><span class="work-tag">Uber India</span><span class="work-tag">Brand Film</span><span class="work-tag">Multi-Market</span></div>
+      </div>
+    </a>
+
+    <a href="https://youtu.be/HfgCuFWe1KE" target="_blank" class="work-card" data-cat="uber">
+      <img class="work-thumb" src="https://img.youtube.com/vi/HfgCuFWe1KE/maxresdefault.jpg" alt="Uber Pro Benefits">
+      <div class="work-info">
+        <h3>Benefits of a Higher Tier — Uber Pro</h3>
+        <p>Incentive-driven content for driver retention — clear value communication through visual design.</p>
+        <div class="work-tags"><span class="work-tag">Uber India</span><span class="work-tag">Campaign</span><span class="work-tag">DVP</span></div>
+      </div>
+    </a>
+
+    <a href="https://youtu.be/PZvuVx-9tRo" target="_blank" class="work-card" data-cat="uber">
+      <img class="work-thumb" src="https://img.youtube.com/vi/PZvuVx-9tRo/maxresdefault.jpg" alt="Uber Premier Inspection">
+      <div class="work-info">
+        <h3>Uber Premier — Inspection Tutorial</h3>
+        <p>Step-by-step tutorial for driver partners — UX-focused content making complex processes simple.</p>
+        <div class="work-tags"><span class="work-tag">Uber India</span><span class="work-tag">Tutorial</span><span class="work-tag">UX Content</span></div>
+      </div>
+    </a>
+
+    <a href="https://youtu.be/lYDnEQtsjJI" target="_blank" class="work-card" data-cat="uber">
+      <img class="work-thumb" src="https://img.youtube.com/vi/lYDnEQtsjJI/maxresdefault.jpg" alt="Area Preference">
+      <div class="work-info">
+        <h3>Area Preference — Feature Explainer</h3>
+        <p>Product feature video — translating product functionality into clear, engaging visual content.</p>
+        <div class="work-tags"><span class="work-tag">Uber India</span><span class="work-tag">Product</span><span class="work-tag">Explainer</span></div>
+      </div>
+    </a>
+
+    <a href="https://youtu.be/9d_D2TYeyQQ" target="_blank" class="work-card" data-cat="uber">
+      <img class="work-thumb" src="https://img.youtube.com/vi/9d_D2TYeyQQ/maxresdefault.jpg" alt="Average Commission">
+      <div class="work-info">
+        <h3>Average Commission on Trip Receipt</h3>
+        <p>Data-driven explainer — communicating financial transparency through visual storytelling.</p>
+        <div class="work-tags"><span class="work-tag">Uber India</span><span class="work-tag">Explainer</span><span class="work-tag">Data Viz</span></div>
+      </div>
+    </a>
+
+    <!-- FREELANCE / BRAND -->
+    <a href="https://youtu.be/Y3ZvHKkeGPs" target="_blank" class="work-card" data-cat="freelance">
+      <img class="work-thumb" src="https://img.youtube.com/vi/Y3ZvHKkeGPs/maxresdefault.jpg" alt="Noble God Music Video">
+      <div class="work-info">
+        <h3>NOBLE GOD — Music Video</h3>
+        <p>Full music video production — concept, cinematography, editing, and color grading. End-to-end creative execution.</p>
+        <div class="work-tags"><span class="work-tag">Freelance</span><span class="work-tag">Music Video</span><span class="work-tag">Cinematography</span></div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/reel/Ct4C6aMOPdD/" target="_blank" class="work-card" data-cat="freelance">
+      <div class="work-thumb" style="background: linear-gradient(135deg, #1a1a2e, #16213e); display:flex; align-items:center; justify-content:center; font-size:32px;">📸</div>
+      <div class="work-info">
+        <h3>Recycled Entirely — Instagram Shoot & Edit</h3>
+        <p>Brand shoot and reel production for sustainable fashion brand. Photography + video editing.</p>
+        <div class="work-tags"><span class="work-tag">Freelance</span><span class="work-tag">Brand Shoot</span><span class="work-tag">Instagram</span></div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/p/DKmG_c-BWxz/" target="_blank" class="work-card" data-cat="brand">
+      <div class="work-thumb" style="background: linear-gradient(135deg, #0d1117, #1a2332); display:flex; align-items:center; justify-content:center; font-size:32px;">⚡</div>
+      <div class="work-info">
+        <h3>Acer Electric — Store Launch Reel (Kolhapur)</h3>
+        <p>Event coverage and launch reel — capturing energy, product, and brand moment in one dynamic edit.</p>
+        <div class="work-tags"><span class="work-tag">Brand Content</span><span class="work-tag">Event</span><span class="work-tag">Reel</span></div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/p/DKghPbNPrN_/" target="_blank" class="work-card" data-cat="brand">
+      <div class="work-thumb" style="background: linear-gradient(135deg, #0d1117, #1a2332); display:flex; align-items:center; justify-content:center; font-size:32px;">⚡</div>
+      <div class="work-info">
+        <h3>Acer Electric — Store Launch Reel (Delhi)</h3>
+        <p>Multi-location launch content — consistent brand visual language across different cities.</p>
+        <div class="work-tags"><span class="work-tag">Brand Content</span><span class="work-tag">Event</span><span class="work-tag">Multi-Location</span></div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/p/DH5t8IXOchF/" target="_blank" class="work-card" data-cat="brand">
+      <div class="work-thumb" style="background: linear-gradient(135deg, #0d1117, #1a2332); display:flex; align-items:center; justify-content:center; font-size:32px;">🔥</div>
+      <div class="work-info">
+        <h3>Acer Electric — Hype Reel</h3>
+        <p>High-energy brand hype reel — fast cuts, motion graphics, beat-synced editing for product launch.</p>
+        <div class="work-tags"><span class="work-tag">Brand Content</span><span class="work-tag">Hype Reel</span><span class="work-tag">Motion</span></div>
+      </div>
+    </a>
+
+    <a href="https://www.instagram.com/p/DHyxw95MXk8/" target="_blank" class="work-card" data-cat="brand">
+      <div class="work-thumb" style="background: linear-gradient(135deg, #1a0a2e, #2d1b4e); display:flex; align-items:center; justify-content:center; font-size:32px;">🎉</div>
+      <div class="work-info">
+        <h3>Acer Electric — Gudi Padwa Reel</h3>
+        <p>Festival-themed brand content — culturally relevant creative for regional audience engagement.</p>
+        <div class="work-tags"><span class="work-tag">Brand Content</span><span class="work-tag">Festival</span><span class="work-tag">Regional</span></div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1gUmYB9gZ-PVNDPkr6hO-tgQSab_jJV0N/view" target="_blank" class="work-card" data-cat="brand">
+      <div class="work-thumb" style="background: linear-gradient(135deg, #1a1a0a, #2e2d1b); display:flex; align-items:center; justify-content:center; font-size:32px;">🛠️</div>
+      <div class="work-info">
+        <h3>DIY Guru — Brand Reel</h3>
+        <p>Product showcase reel — visual storytelling for maker/DIY brand. Engaging, fast-paced editing.</p>
+        <div class="work-tags"><span class="work-tag">Brand Content</span><span class="work-tag">Product</span><span class="work-tag">Reel</span></div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1WN0AMelHV33f7AgLfusDh0HjliDCffW6/view" target="_blank" class="work-card" data-cat="brand">
+      <div class="work-thumb" style="background: linear-gradient(135deg, #0a1a1a, #1b2e2d); display:flex; align-items:center; justify-content:center; font-size:32px;">🏍️</div>
+      <div class="work-info">
+        <h3>Acer Skypher Pro — Product Reel</h3>
+        <p>Premium product launch video — cinematic treatment for electric vehicle brand.</p>
+        <div class="work-tags"><span class="work-tag">Brand Content</span><span class="work-tag">Product Launch</span><span class="work-tag">Premium</span></div>
+      </div>
+    </a>
+
+    <a href="https://drive.google.com/file/d/1271u35BDoVZX6FEOe0K-eztkgm8pbkwE/view" target="_blank" class="work-card" data-cat="freelance">
+      <div class="work-thumb" style="background: linear-gradient(135deg, #1a0a1a, #2e1b2e); display:flex; align-items:center; justify-content:center; font-size:32px;">✈️</div>
+      <div class="work-info">
+        <h3>Travio AI — Product Video</h3>
+        <p>Tech product explainer — clean, modern visual treatment for AI travel startup.</p>
+        <div class="work-tags"><span class="work-tag">Freelance</span><span class="work-tag">Tech</span><span class="work-tag">Product Video</span></div>
+      </div>
+    </a>
+
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="section-title">About</div>
+  <div class="section-heading">The story behind the edits.</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>I'm a <strong>video editor and creative lead</strong> who thinks in frames, cuts, and color palettes. My background is unusual — <strong>engineering brain + filmmaker's eye + MBA in Marketing</strong> — which means I don't just make videos look good, I make them work strategically.</p>
+      <p>At <strong>Uber India</strong>, I produced 200+ content pieces for rider and driver experiences — brand films, explainers, campaign content, and in-app visuals adapted across international markets. I learned what it means to create at scale while keeping quality premium.</p>
+      <p>Now at <strong>Shreans Daga Foundation</strong>, I lead video content for a 1M+ YouTube brand — from scripting and storyboarding through final edit and delivery. I also coordinate on-ground shoots at venues like NCPA Mumbai and Pyramid Valley, Bengaluru.</p>
+      <p>When I'm not editing, I'm shooting. <strong>Photography and cinematography</strong> are my first loves — I've led photography teams at college fests, produced a music video, and shot for fashion and lifestyle brands.</p>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-card">
+        <h4>Editing</h4>
+        <p>Premiere Pro, After Effects, DaVinci Resolve, Color Grading, Sound Design</p>
+      </div>
+      <div class="skill-card">
+        <h4>Design</h4>
+        <p>Photoshop, Typography, Motion Graphics, Visual Systems, Brand Guidelines</p>
+      </div>
+      <div class="skill-card">
+        <h4>Production</h4>
+        <p>Camera Operation, Lighting, Directing, Storyboarding, On-Ground Shoots</p>
+      </div>
+      <div class="skill-card">
+        <h4>Strategy</h4>
+        <p>Brand Positioning, Content Strategy, Platform Optimization, Creative Direction</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+  <div class="section-title">Experience</div>
+  <div class="section-heading">Where I've made my mark.</div>
+  <div class="exp-timeline">
+    <div class="exp-item">
+      <div class="exp-company">Shreans Daga Foundation</div>
+      <div class="exp-role">Video Editor & Creative Lead</div>
+      <div class="exp-date">March 2026 – Present · Mumbai</div>
+      <div class="exp-desc">Leading video content strategy and creative direction for a 1M+ YouTube subscriber brand. End-to-end production — scripting, editing, motion graphics, and team coordination. Managing brand films, testimonial reels, event promos, and Meta ad content.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-company">Uber India</div>
+      <div class="exp-role">Content Specialist — Video Production & Brand Content</div>
+      <div class="exp-date">November 2022 – April 2024 · Gurgaon</div>
+      <div class="exp-desc">Produced 200+ videos, posters, and GIFs for rider and driver campaigns. Led Uber Pro Loyalty Program content — 30+ assets localized across international markets. Defined visual storytelling standards and content guidelines for DVP campaigns.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-company">Think eBikeGo</div>
+      <div class="exp-role">Digital Marketing Intern</div>
+      <div class="exp-date">February 2025 – May 2025 · Mumbai</div>
+      <div class="exp-desc">Created social media video content for multiple brands. Maintained design consistency across brand touchpoints — typography, color palette, and visual guidelines.</div>
+    </div>
+    <div class="exp-item">
+      <div class="exp-company">IBS Mumbai</div>
+      <div class="exp-role">PGPM in Marketing</div>
+      <div class="exp-date">2024 – 2026</div>
+      <div class="exp-desc">MBA in Marketing with a focus on brand strategy and digital marketing. Digital Ambassador — Photography & YouTube Content Team.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact" class="contact-section">
+  <div class="section-title">Let's Work Together</div>
+  <h2>Got a project?<br>Let's talk.</h2>
+  <p>I'm open to full-time roles, freelance projects, and creative collaborations.</p>
+  <div class="contact-links">
+    <a href="mailto:utkarshkarora@gmail.com" class="contact-btn primary">utkarshkarora@gmail.com</a>
+    <a href="https://linkedin.com/in/utkarsharora99" target="_blank" class="contact-btn">LinkedIn</a>
+    <a href="tel:+918619605698" class="contact-btn">+91-8619605698</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  © 2026 Utkarsh Arora. Built with obsession for detail.
+</footer>
+
+<script>
+  function filterWork(cat) {
+    const cards = document.querySelectorAll('.work-card');
+    const btns = document.querySelectorAll('.cat-btn');
+    btns.forEach(b => b.classList.remove('active'));
+    event.target.classList.add('active');
+    cards.forEach(card => {
+      if (cat === 'all' || card.dataset.cat === cat) {
+        card.style.display = '';
+      } else {
+        card.style.display = 'none';
+      }
+    });
+  }
+
+  // Smooth scroll
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      document.querySelector(a.getAttribute('href')).scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+</script>
+
+</body>
+</html>
